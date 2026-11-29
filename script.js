@@ -40,5 +40,5 @@ function toggleTheme() {
 }
 
 function openEmailClient() {
-    window.location.href = "mailto:les.voix.claires.92@gmail.com?subject=Contact%20-%20Les%20Voix%20Claires%2092&body=Bonjour%2C%0A%0AJe%20souhaite%20vous%20contacter%20pour%20%3A%0A%0A";
+    window.location.href = "mailto:contact@les-voix-claires-92.fr?subject=Contact%20-%20Les%20Voix%20Claires%2092&body=Bonjour%2C%0A%0AJe%20souhaite%20vous%20contacter%20pour%20%3A%0A%0A";
 }
