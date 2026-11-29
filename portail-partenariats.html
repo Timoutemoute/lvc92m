@@ -3,303 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Portail sécurisé de demande de partenariat avec Les Voix Claires 92.">
-  <title>Portail Partenariats – Les Voix Claires 92</title>
+  <meta name="description" content="Déposez une demande de partenariat auprès des Voix Claires 92.">
+  <title>Demande de partenariat – Les Voix Claires 92</title>
   <link rel="icon" href="Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Styles du portail uniquement ; palette et police reprises de styles.css. */
-    body { min-height:100vh; display:flex; flex-direction:column; }
-    .portal-header { width:100%; padding:16px clamp(16px,4vw,48px); display:flex; align-items:center; gap:16px; border-bottom:1px solid var(--border); background:var(--bg); }
-    .portal-header img { width:52px;height:52px;object-fit:cover;border:2px solid var(--text);border-radius:50%; }
-    .portal-brand { flex:1; }.portal-brand h1 { font-size:clamp(1.05rem,3vw,1.5rem);margin:0; }.portal-brand p { color:var(--gray);font-size:.82rem;margin-top:3px; }
-    .secure-badge { border:1px solid var(--border);border-radius:999px;padding:8px 12px;color:var(--gray);font-size:.78rem;white-space:nowrap; }
-    main { width:min(940px,100%);margin:0 auto;padding:34px 18px 56px;flex:1; }
-    .intro { margin-bottom:22px; }.intro p { color:var(--gray);line-height:1.6;max-width:740px;margin-top:8px; }
-    .progress-card,.step-card { background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(18px,4vw,30px); }
-    .progress-card { margin-bottom:18px; }.progress-top { display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin-bottom:12px; }
-    progress { width:100%;height:9px;accent-color:var(--text); }
-    .step-card h2 { font-size:1.45rem;margin-bottom:6px; }.step-help { color:var(--gray);margin-bottom:24px;line-height:1.5; }
-    .fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px; }.field { min-width:0; }.field.full { grid-column:1/-1; }
-    .field label,.field legend { display:block;font-weight:600;margin-bottom:7px;line-height:1.4; }.required-mark { color:#e58b8b; }.hint { display:block;color:var(--gray);font-size:.82rem;line-height:1.45;margin:5px 0 8px; }
-    input,select,textarea { width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit; }
-    input:focus,select:focus,textarea:focus { outline:2px solid var(--gray);outline-offset:2px; }
-    input[type=checkbox],input[type=radio] { width:18px;height:18px;accent-color:var(--text);flex:0 0 auto; }
-    .choice-list { display:grid;gap:10px; }.choice { display:flex;align-items:flex-start;gap:10px;font-weight:400!important;line-height:1.45; }.choice input { margin-top:2px; }
-    textarea { min-height:105px;resize:vertical; }.error { display:block;color:#ff9b9b;font-size:.84rem;margin-top:6px; }.invalid input,.invalid select,.invalid textarea { border-color:#ff7777; }
-    .notice { border-left:4px solid var(--gray);padding:13px 15px;background:rgba(127,127,127,.1);border-radius:4px;margin:0 0 20px;line-height:1.55; }.notice.warning { border-color:#d6a64c; }
-    .actions { display:flex;justify-content:space-between;gap:12px;margin-top:24px; }.portal-button { border:1px solid var(--text);border-radius:8px;padding:12px 20px;background:transparent;color:var(--text);font:600 1rem Inter,sans-serif;cursor:pointer; }.portal-button:hover:not(:disabled) { background:var(--text);color:var(--bg); }.portal-button:disabled { opacity:.5;cursor:not-allowed; }.portal-button.primary { background:var(--text);color:var(--bg); }.portal-button.primary:hover:not(:disabled) { opacity:.82; }.portal-button[hidden] { display:none; }
-    .autosave { color:var(--gray);font-size:.82rem;text-align:right;margin-top:12px; }.reset-button { border:0;background:none;color:var(--gray);text-decoration:underline;cursor:pointer;font:inherit; }
-    .summary { display:grid;gap:14px; }.summary section { padding:14px;border:1px solid var(--border);border-radius:8px; }.summary h3 { margin-bottom:8px;font-size:1rem; }.summary p { margin:5px 0;overflow-wrap:anywhere;line-height:1.5; }.summary .muted { color:var(--gray); }
-    .drop-zone { border:1px dashed var(--gray);border-radius:10px;padding:20px;text-align:center; }.drop-zone.drag { outline:2px solid var(--text); }.file-list { font-size:.88rem;color:var(--gray);margin-top:10px; }
-    .honeypot { position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important; }
-    .success { text-align:center;padding:32px 12px; }.success h2 { margin:12px 0; }.case-number { font-size:1.25rem;font-weight:800;border:1px solid var(--border);display:inline-block;padding:12px 18px;border-radius:8px;margin:12px; }
-    footer { border-top:1px solid var(--border);padding:18px;text-align:center;color:var(--gray);font-size:.8rem;line-height:1.6; }
-    [hidden] { display:none!important; }
-    @media(max-width:620px) { .fields { grid-template-columns:1fr; }.field.full { grid-column:auto; }.secure-badge { font-size:.7rem;padding:7px 9px; }.portal-header img { width:44px;height:44px; }.actions .portal-button { padding:11px 13px;font-size:.9rem; } }
-  </style>
+  <link rel="stylesheet" href="partnership-portal.css">
 </head>
 <body>
-  <header class="portal-header">
-    <img src="Logo.png" alt="Logo Les Voix Claires 92" width="52" height="52">
-    <div class="portal-brand"><h1>Portail Partenariats</h1><p>Les Voix Claires 92 · Hauts-de-Seine</p></div>
-    <span class="secure-badge" aria-label="Formulaire sécurisé">🔒 Formulaire sécurisé</span>
-  </header>
-  <main>
-    <div class="intro"><h2>Construisons un partenariat utile</h2><p>Ce formulaire permet à notre association d’étudier votre proposition. Comptez environ 10 à 15 minutes. Vos réponses sont enregistrées dans le navigateur pour vous permettre de reprendre plus tard.</p></div>
-    <div id="wizard" aria-live="polite">
-      <div class="progress-card" id="progress-card"><div class="progress-top"><strong id="step-name">Étape 1 sur 6</strong><span id="step-percent">17 %</span></div><progress id="progress" max="6" value="1" aria-label="Progression du formulaire"></progress></div>
-      <form id="partnership-form" novalidate>
-        <div class="honeypot" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div id="step-content" class="step-card" tabindex="-1"></div>
-        <div class="actions"><button class="portal-button" type="button" id="previous">Précédent</button><button class="portal-button primary" type="button" id="next">Suivant</button><button class="portal-button primary" type="submit" id="submit" hidden>Envoyer ma demande de partenariat</button></div>
-        <div class="autosave"><span id="save-status" role="status">Brouillon enregistré automatiquement sur cet appareil.</span> · <button type="button" class="reset-button" id="reset">Réinitialiser le brouillon</button></div>
-      </form>
+  <nav>
+    <img src="Logo.png" alt="Les Voix Claires 92">
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span class="hamburger"></span></button>
+    <div class="nav-links">
+      <a href="index.html">Accueil</a><a href="urgence.html">Urgences</a><a href="equipe.html">Notre équipe</a><a href="recrutement.html">Recrutement</a><a href="temoignages.html">Témoignages</a><a href="questionnaire.html">QCM Harcèlement</a><a href="tchat.html">TCHAT</a><a href="partenaires.html">Nos Partenaires</a><a href="contact_2.html">Contact</a>
+      <button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Changer le thème"><span id="themeIcon">🌙</span></button>
     </div>
-    <div id="confirmation" class="step-card success" hidden aria-live="polite"></div>
+  </nav>
+  <div class="menu-overlay"></div>
+
+  <main class="partnership-page">
+    <header class="partnership-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Les Voix Claires 92 · Hauts-de-Seine</span>
+        <h1>Faisons équipe contre le harcèlement.</h1>
+        <p>Présentez votre structure et votre proposition. Notre équipe étudiera votre demande avec attention ; un partenariat ne sera effectif qu’après validation et signature d’une convention.</p>
+        <div class="hero-meta"><span>◷ Environ 10 minutes</span><span>✦ Brouillon sauvegardé sur cet appareil</span></div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><img src="Logo.png" alt=""></div>
+    </header>
+
+    <div class="wizard-layout">
+      <aside class="wizard-aside" aria-label="Étapes du formulaire">
+        <div class="aside-title">Votre demande</div>
+        <ol id="step-list" class="step-list"></ol>
+        <div class="privacy-card"><span aria-hidden="true">🔒</span><div><strong>Vos données restent privées</strong><p>Elles servent uniquement à l’étude et au suivi de cette demande.</p></div></div>
+      </aside>
+      <section class="wizard-main">
+        <div class="progress-line"><span id="progress-fill"></span></div>
+        <div class="wizard-top"><span id="step-count">Étape 1 sur 6</span><button type="button" id="reset-draft" class="text-button">Réinitialiser le brouillon</button></div>
+        <form id="partnership-form" novalidate>
+          <div id="step-content" class="step-content" tabindex="-1"></div>
+          <div class="wizard-actions"><button type="button" id="back" class="button button-quiet">← Précédent</button><button type="button" id="forward" class="button button-primary">Continuer <span aria-hidden="true">→</span></button><button type="submit" id="send" class="button button-primary" hidden>Envoyer ma demande <span aria-hidden="true">→</span></button></div>
+          <p id="status" class="status-message" role="status" aria-live="polite">Brouillon enregistré automatiquement sur cet appareil.</p>
+        </form>
+      </section>
+    </div>
+    <section id="confirmation" class="confirmation" hidden aria-live="polite"></section>
   </main>
-  <footer>Les Voix Claires 92 · Les informations transmises sont utilisées uniquement pour l’étude et le suivi de votre demande. Droits RGPD : <a href="mailto:email-rgpd@lesvoixclaires92.fr">email-rgpd@lesvoixclaires92.fr</a>. Aucune demande ne vaut acceptation d’un partenariat sans convention écrite.</footer>
-<script>
-(() => {
-  'use strict';
-  // Le portail est un site statique : ne jamais placer un secret Discord dans le navigateur.
-  // Configurez une URL de proxy HTTPS côté serveur pour relayer les soumissions vers Discord.
-  const SUBMISSION_ENDPOINT = ''; // ex. https://api.votredomaine.fr/partenariats
-  const STORE_KEY = 'lvc92-partnership-draft-v1';
-  const PROFILES = [
-    ['association','Association déclarée (Loi 1901 ou Droit local 1908)'],['collectif','Collectif informel / Association de fait (non déclaré en préfecture)'],['entreprise','Entreprise privée (TPE, PME, ETI, Grand Groupe)'],['independant','Professionnel indépendant / Libéral / Micro-entreprise'],['fondation','Fondation d’entreprise / Fonds de dotation / Fondation reconnue d’utilité publique'],['ecole','Établissement d’enseignement (École, Collège, Lycée, Université, CFA)'],['collectivite','Collectivité territoriale ou Institution publique'],['syndicat_cse','Syndicat, Mutuelle ou Comité Social et Économique (CSE)'],['media','Média, Presse, Agence de communication ou Créateur de contenu'],['autre','Autre type d’organisation']
-  ];
-  const partnershipOptions = [
-    ['finance','Mécénat financier','Don sans contrepartie directe (art. 238 bis CGI).',p=>!['collectif','collectivite'].includes(p)],
-    ['nature','Mécénat en nature','Don de matériel, locaux ou impressions.',p=>p!=='collectivite'],
-    ['competence','Mécénat de compétences','Mise à disposition gratuite de salariés sur temps de travail.',p=>['entreprise','fondation','independant','syndicat_cse'].includes(p)],
-    ['sponsor','Sponsoring / Parrainage','Soutien avec contrepartie commerciale (art. 39-1-7° CGI).',p=>['entreprise','independant','media','syndicat_cse','autre'].includes(p)],
-    ['subvention','Subvention publique / Convention d’objectifs','',p=>['collectivite','fondation'].includes(p)],
-    ['operationnel','Partenariat opérationnel / éducatif','Ateliers, interventions et orientation de publics.',()=>true],
-    ['mutualisation','Partenariat associatif / Mutualisation','Co-portage, partage de bénévoles/outils ou relais terrain.',p=>['association','collectif','syndicat_cse','fondation'].includes(p)],
-    ['collecte','Collecte solidaire / Produit-partage / Arrondi','',p=>['entreprise','association','collectif','ecole','syndicat_cse','media'].includes(p)],
-    ['media','Partenariat média / Diffusion / Relais communication','',()=>true]
-  ];
-  const topics=['Harcèlement scolaire (primaire, collège, lycée)','Cyberharcèlement et prévention numérique','Harcèlement moral et sexuel au travail','Harcèlement de rue et violences dans l’espace public','Écoute, accompagnement et orientation des victimes/témoins','Sensibilisation des parents, familles et encadrants','Formation d’ambassadeurs jeunes et prévention par les pairs','Plaidoyer, conférences et campagnes grand public','Soutien global à toutes les missions de Les Voix Claires 92'];
-  const fields = {};
-  const f=(id,label,type='text',opts={})=>({id,label,type,...opts});
-  const common=[f('orgName','Dénomination officielle / raison sociale',{},{})];
-  // Field descriptors use a compact helper; each `field()` call is rendered with a stable name.
-  const profileFields={
-    association:[f('rna','Numéro RNA','text',{required:true,placeholder:'W123456789',pattern:'^W[0-9]{9}$',hint:'Format : W suivi de 9 chiffres.',toggle:{id:'localLaw',label:'Association de droit local Alsace-Moselle / hors RNA',type:'checkbox'}}),f('tribunalRegistry','N° de registre du tribunal','text',{required:true,showWhen:{field:'localLaw',value:true}}),f('joDate','Date de publication au JOAFE','date'),f('assocSiret','Numéro SIREN / SIRET','text',{hint:'Si vous employez des salariés ou recevez des subventions.'}),f('members','Nombre d’adhérents / membres cotisants','number',{required:true,min:0}),f('volunteers','Nombre de bénévoles actifs','number',{required:true,min:0}),f('hasEmployees','Votre association emploie-t-elle des salariés ?','radio',{required:true,options:['Oui','Non']}),f('employeesCount','Nombre de salariés (ETP)','number',{required:true,min:0,showWhen:{field:'hasEmployees',value:'Oui'}}),f('taxStatus','Statut fiscal de l’association','radio',{required:true,options:['Intérêt général','Utilité publique','Non éligible aux reçus fiscaux','En cours de rescrit fiscal']}),f('approvals','Agréments officiels détenus','checkboxes',{options:['Éducation nationale','Jeunesse et Éducation Populaire (JEP)','Aide aux victimes - Justice','ESUS','Autre','Aucun']}),f('approvalsOther','Précisez l’autre agrément','text',{showWhen:{field:'approvals',value:'Autre'}})],
-    collectif:[f('members','Nombre de membres actifs dans le collectif','number',{required:true,min:0}),f('hosted','Le collectif est-il hébergé, financé ou porté juridiquement par une autre structure ?','radio',{required:true,options:['Oui','Non']}),f('hostName','Nom de la structure porteuse','text',{required:true,showWhen:{field:'hosted',value:'Oui'}}),f('hostId','N° RNA ou SIRET de la structure porteuse','text',{showWhen:{field:'hosted',value:'Oui'}}),f('registrationPlan','Envisagez-vous une déclaration officielle en préfecture ?','radio',{required:true,options:['Oui prochainement','Démarche en cours','Non']})],
-    entreprise:[f('legalForm','Forme juridique','select',{required:true,options:['SAS','SASU','SARL','EURL','SA','SNC','SCOP','Autre']}),f('siret','Numéro SIRET','text',{required:true,pattern:'^[0-9 ]{14,17}$',hint:'14 chiffres, espaces tolérés.'}),f('ape','Code APE / NAF','text'),f('vat','Numéro de TVA intracommunautaire','text'),f('employeesRange','Nombre de salariés','select',{required:true,options:['1 à 9 (TPE)','10 à 49 (PME)','50 à 249 (PME)','250 à 4 999 (ETI)','5 000 et plus (Grand Groupe)']}),f('rse','Disposez-vous d’une démarche ou d’un budget RSE dédié ?','radio',{required:true,options:['Oui','Non','En cours de structuration']})],
-    independant:[f('legalStatus','Statut juridique','select',{required:true,options:['Micro-entreprise','Entreprise Individuelle (EI)','Profession libérale réglementée','Portage salarial']}),f('siret','Numéro SIRET','text',{required:true,pattern:'^[0-9 ]{14,17}$'}),f('profession','Profession exercée','text',{required:true,placeholder:'Avocat, psychologue clinicien, médiateur, formateur…'}),f('professionalId','N° RPPS, ADELI, Barreau, NDA ou certification','text')],
-    fondation:[f('foundationType','Type de structure','select',{required:true,options:['Fondation d’entreprise','Fonds de dotation','Fondation reconnue d’utilité publique','Fondation abritée']}),f('foundationId','N° SIREN ou référence de décret / publication JO','text',{required:true}),f('permanentCount','Nombre de salariés / permanents','number',{required:true,min:0}),f('hostFoundation','Nom de la fondation abritante','text',{showWhen:{field:'foundationType',value:'Fondation abritée'}})],
-    ecole:[f('schoolLevel','Niveau d’établissement','select',{required:true,options:['École maternelle-élémentaire','Collège','Lycée général ou professionnel','Université - Grande École','CFA - Centre de formation']}),f('schoolStatus','Statut','select',{required:true,options:['Public','Privé sous contrat','Privé hors contrat']}),f('uai','Code UAI / RNE','text',{required:true,pattern:'^[0-9]{7}[A-Z]$',hint:'7 chiffres suivis d’une lettre (ex. 092XXXXA).'}),f('learners','Nombre approximatif d’élèves / étudiants','number',{required:true,min:0}),f('teachingStaff','Nombre de personnels éducatifs / enseignants','number',{min:0}),f('phare','Engagé dans le programme pHARe (ou dispositif équivalent) ?','radio',{options:['Oui','Non','Ne sais pas']})],
-    collectivite:[f('entityType','Type d’entité','select',{required:true,options:['Mairie','EPT','Conseil départemental','Région','Administration d’État','Forces de sécurité','Justice','Organisme public type CAF-ARS-Mission Locale']}),f('siret','Numéro SIRET','text',{required:true,pattern:'^[0-9 ]{14,17}$'}),f('department','Direction ou service porteur du projet','text',{required:true,placeholder:'Direction Jeunesse, Prévention, Cohésion sociale…'}),f('territory','Territoire ou nombre d’usagers/administrés concernés','text')],
-    syndicat_cse:[f('unionType','Nature exacte','select',{required:true,options:['CSE d’entreprise','Syndicat','Mutuelle','Organisme de prévoyance']}),f('unionId','Numéro SIRET ou RNA','text',{required:true}),f('representedCount','Nombre de salariés représentés ou d’adhérents','number',{required:true,min:0})],
-    media:[f('mediaType','Nature','select',{required:true,options:['Presse écrite ou locale','Radio-TV','Média en ligne','Agence de communication','Créateur de contenu indépendant']}),f('mediaLegal','Statut légal','select',{required:true,options:['Entreprise','Indépendant','Association','Particulier majeur']}),f('mediaId','SIRET / RNA si applicable','text'),f('audience','Audience / portée estimée (abonnés, lecteurs mensuels, vues)','text',{required:true})],
-    autre:[f('otherType','Précisez le type d’organisation','text',{required:true})]
-  };
-  const steps=[
-    {title:'Profil et identité légale',help:'Les questions affichées s’adaptent à la nature de votre structure.'},
-    {title:'Coordonnées et gouvernance',help:'Indiquez les coordonnées utiles pour les échanges et le suivi.'},
-    {title:'Partenariat et axes d’action',help:'Sélectionnez les formes de soutien et les actions envisagées.'},
-    {title:'Contributions et calendrier',help:'Précisez les moyens proposés et les principales échéances.'},
-    {title:'Visibilité et justificatifs',help:'Ajoutez, si disponibles, les documents utiles à l’étude de votre demande.'},
-    {title:'Engagements et signature',help:'Vérifiez votre récapitulatif puis confirmez les engagements obligatoires.'}
-  ];
-  let step=0, data={};
-  const form=document.querySelector('#partnership-form'), content=document.querySelector('#step-content');
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const value=id=>{const el=form.elements.namedItem(id);if(!el)return '';if(el instanceof RadioNodeList)return el.value;return el.value;};
-  const checked=id=>Array.from(form.querySelectorAll(`[name="${id}"]:checked`)).map(x=>x.value);
-  function inputField(x){
-    fields[x.id]=x;
-    const required=x.required?' <span class="required-mark" aria-hidden="true">*</span>':'';
-    let control='';
-    if(x.type==='radio'||x.type==='checkboxes'){
-      const opts=x.options||[];control=`<div class="choice-list" role="${x.type==='radio'?'radiogroup':'group'}" aria-label="${esc(x.label)}">${opts.map((o,i)=>{const val=Array.isArray(o)?o[0]:o, label=Array.isArray(o)?o[1]:o;return `<label class="choice"><input type="${x.type==='radio'?'radio':'checkbox'}" name="${esc(x.id)}" value="${esc(val)}" ${x.required&&x.type==='radio'?'required':''}><span>${esc(label)}</span></label>`}).join('')}</div>`;
-    } else if(x.type==='file'){
-      control=`<div class="drop-zone" data-drop="${esc(x.id)}"><p>${esc(x.hint||'Déposez vos fichiers ici ou choisissez-les.')}<br><small>PDF, PNG, JPG, JPEG ou SVG · 5 Mo maximum par fichier</small></p><input type="file" id="${esc(x.id)}" name="${esc(x.id)}" accept=".pdf,.png,.jpg,.jpeg,.svg" multiple><div class="file-list" id="files-${esc(x.id)}"></div></div>`;
-    } else {
-      const type=['text','number','date','email','tel','url'].includes(x.type)?x.type:'text';
-      const attrs=[x.required?'required':'',x.pattern?`pattern="${esc(x.pattern)}"`:'',x.min!==undefined?`min="${x.min}"`:'',x.placeholder?`placeholder="${esc(x.placeholder)}"`:'',x.type==='number'?'step="any"':''].filter(Boolean).join(' ');
-      if(x.type==='select')control=`<select id="${esc(x.id)}" name="${esc(x.id)}" ${x.required?'required':''}><option value="">Sélectionner…</option>${(x.options||[]).map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
-      else if(x.type==='textarea')control=`<textarea id="${esc(x.id)}" name="${esc(x.id)}" ${x.required?'required':''} ${x.minlength?`minlength="${x.minlength}"`:''} placeholder="${esc(x.placeholder||'')}"></textarea>`;
-      else control=`<input id="${esc(x.id)}" name="${esc(x.id)}" type="${type}" ${attrs}>`;
-    }
-    const toggle=x.toggle?`<label class="choice" style="margin-top:10px"><input type="checkbox" id="${esc(x.toggle.id)}" name="${esc(x.toggle.id)}" value="true"><span>${esc(x.toggle.label)}</span></label>`:'';
-    return `<div class="field ${x.full?'full':''}" data-field="${esc(x.id)}"><label ${x.type==='radio'||x.type==='checkboxes'?'':'for="'+esc(x.id)+'"'}>${esc(x.label)}${required}</label>${x.hint?`<span class="hint">${esc(x.hint)}</span>`:''}${control}${toggle}<span class="error" aria-live="polite"></span></div>`;
-  }
-  function textField(id,label,opts={}){return inputField(f(id,label,opts.type||'text',opts));}
-  function group(title,html,full=true){return `<div class="field ${full?'full':''}"><h3 style="font-size:1.05rem;margin-bottom:4px">${title}</h3><div class="fields">${html}</div></div>`;}
-  function renderStep1(){
-    let html=inputField(f('profile','Quelle est la nature de votre structure ?','select',{required:true,options:PROFILES.map(x=>`${x[0]}|${x[1]}`)}));
-    html=html.replace(/<option value="association\|Association déclarée[^<]+/,'<option value="association">Association déclarée (Loi 1901 ou Droit local 1908)</option>');
-    // Build profile select options with clean values.
-    html=html.replace(/<select id="profile"[\s\S]*?<\/select>/,`<select id="profile" name="profile" required><option value="">Sélectionner…</option>${PROFILES.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select>`);
-    html+=`<div class="field full"><h3>Identité commune</h3></div>`;
-    html+=inputField(f('orgName','Dénomination officielle / raison sociale','text',{required:true,full:true}));
-    html+=inputField(f('orgUse','Nom d’usage, sigle ou nom commercial','text',{full:true}));
-    html+=inputField(f('createdYear','Année de création','number',{required:true,min:1800,max:new Date().getFullYear(),pattern:'^[0-9]{4}$',placeholder:'2020'}));
-    html+=inputField(f('activity','Objet social ou activité principale','textarea',{required:true,full:true}));
-    html+=`<div class="field full" id="profile-legal"></div>`;
-    html+=inputField(f('affiliated','Votre structure est-elle affiliée, membre, antenne locale ou filiale d’une autre organisation ?','radio',{required:true,options:['Oui','Non'],full:true}));
-    html+=`<div class="field full" id="affiliation-details" hidden></div>`;
-    return `<h2>${steps[0].title}</h2><p class="step-help">${steps[0].help}</p><div class="fields">${html}</div>`;
-  }
-  function renderStep2(){
-    let html=inputField(f('address','Adresse complète du siège social / domiciliation','textarea',{required:true,placeholder:'Rue, code postal, ville, pays',full:true}));
-    html+=inputField(f('localAddress','Adresse de l’établissement / antenne dans les Hauts-de-Seine (92), si différente','textarea',{full:true}));
-    html+=inputField(f('websiteUrl','Site internet officiel','url',{placeholder:'https://…'}));
-    html+=['LinkedIn','Instagram','TikTok','Facebook','X'].map((n,i)=>inputField(f('social'+i,`Réseau social officiel · ${n}`,'url',{placeholder:'https://…'}))).join('');
-    html+=`<div class="field full"><h3>Représentant légal habilité à engager la structure</h3><p class="hint" id="representative-hint">Personne habilitée à représenter la structure.</p></div>`;
-    html+=inputField(f('repTitle','Civilité','select',{required:true,options:['Mme','M.','Mx']}));
-    html+=inputField(f('repLast','Nom','text',{required:true}));html+=inputField(f('repFirst','Prénom','text',{required:true}));html+=inputField(f('repRole','Fonction exacte','text',{required:true}));
-    html+=inputField(f('repEmail','Email professionnel','email',{required:true}));html+=inputField(f('repPhone','Téléphone','tel',{required:true,placeholder:'+33 6 12 34 56 78'}));
-    html+=`<div class="field full" id="adult-check" hidden>${inputField(f('adult','Je certifie être majeur(e) (18 ans révolus)','checkboxes',{required:true,options:['Je certifie être majeur(e)'],full:true}) )}</div>`;
-    html+=inputField(f('differentContact','Le contact opérationnel au quotidien est-il différent du représentant légal ?','radio',{required:true,options:['Oui','Non'],full:true}));
-    html+=`<div class="field full" id="operational-contact" hidden></div><div class="field full" id="admin-contact"></div><div class="field full" id="dpo-contact"></div>`;
-    return `<h2>${steps[1].title}</h2><p class="step-help">${steps[1].help}</p><div class="fields">${html}</div>`;
-  }
-  function renderStep3(){
-    const html=inputField(f('partnerships','Quel(s) type(s) de partenariat souhaitez-vous mettre en place ?','checkboxes',{required:true,options:[],full:true}));
-    return `<h2>${steps[2].title}</h2><p class="step-help">${steps[2].help}</p><div class="fields">${html}${inputField(f('topics','Thématiques prioritaires de lutte contre le harcèlement','checkboxes',{required:true,options:topics,full:true}))}${inputField(f('territory','Territoire d’impact souhaité','checkboxes',{required:true,options:['Ensemble du département des Hauts-de-Seine (92)','Commune(s) spécifique(s) du 92','Île-de-France / National (actions numériques, ressources)'],full:true}))}<div class="field full" id="communes-field" hidden></div></div>`;
-  }
-  function renderStep4(){
-    const fund=[inputField(f('amount','Montant envisagé ou fourchette estimative (€)','text',{required:true,placeholder:'Ex. 1 000 à 3 000 €'})),inputField(f('frequency','Fréquence de versement','select',{options:['Ponctuel','Mensuel','Trimestriel','Annuel']})),inputField(f('fundUse','Affectation des fonds','select',{required:true,options:['Soutien général non affecté','Affecté à un projet ou établissement précis']})),inputField(f('fundProject','Précisez le projet / établissement','text',{required:true,showWhen:{field:'fundUse',value:'Affecté à un projet ou établissement précis'}})),inputField(f('receipt','Justificatif comptable attendu','select',{options:['Reçu fiscal Cerfa','Facture','Convention de subvention','Aucun']}))].join('');
-    const nature=[inputField(f('inKind','Type d’apport matériel','checkboxes',{required:true,options:['Salles & Locaux','Impression','Matériel informatique-audiovisuel','Traiteur-Événementiel','Licences logicielles','Autre']})),inputField(f('inKindOther','Autre type d’apport','text',{showWhen:{field:'inKind',value:'Autre'}})),inputField(f('inKindDescription','Description précise, quantités et périodes de disponibilité','textarea',{required:true,full:true})),inputField(f('inKindValue','Valorisation estimée (€ HT)','number',{min:0})),inputField(f('venueAddress','Adresse du lieu','text',{required:true,showWhen:{field:'inKind',value:'Salles & Locaux'}})),inputField(f('venueCapacity','Capacité d’accueil','number',{required:true,min:1,showWhen:{field:'inKind',value:'Salles & Locaux'}})),inputField(f('venuePmr','Accessibilité PMR','radio',{required:true,options:['Oui','Non'],showWhen:{field:'inKind',value:'Salles & Locaux'}})),inputField(f('venueErp','Conformité ERP','radio',{required:true,options:['Oui','Non'],showWhen:{field:'inKind',value:'Salles & Locaux'}}))].join('');
-    const skill=[inputField(f('skills','Domaines d’intervention ou compétences mobilisées','checkboxes',{options:['Juridique','Psychologique-Social','Pédagogique-Animation','Communication-Graphisme','IT-Web','Gestion-Comptabilité','Logistique terrain','Autre']})),inputField(f('skillsOther','Précisez les autres compétences','text',{showWhen:{field:'skills',value:'Autre'}})),inputField(f('volume','Volume estimé (heures/mois, jours/an ou interventions)','text')),inputField(f('minors','Vos intervenants / bénévoles seront-ils en contact direct avec des mineurs ?','radio',{required:true,options:['Oui','Non']})),`<div class="field full notice warning" id="minor-alert" hidden>Une vigilance renforcée s’impose : encadrement adapté, règles de protection de l’enfance et vérifications d’honorabilité applicables (dont B2 / FIJAISV selon le cadre légal) sont à prévoir.</div>`].join('');
-    const shared=[inputField(f('proposal','Description détaillée de votre proposition et de vos motivations','textarea',{required:true,minlength:50,full:true,placeholder:'Décrivez votre proposition en au moins 50 caractères.'})),inputField(f('startDate','Date de démarrage souhaitée','date',{required:true})),inputField(f('duration','Durée envisagée','select',{required:true,options:['Action ponctuelle','Année scolaire','Année civile','Pluriannuel 2 ans','Pluriannuel 3 ans']})),inputField(f('calendarConstraints','Contraintes calendaires internes','textarea',{full:true}))].join('');
-    return `<h2>${steps[3].title}</h2><p class="step-help">${steps[3].help}</p><div class="fields"><div class="field full notice" id="financial-block" hidden><strong>Contribution financière</strong><div class="fields">${fund}</div></div><div class="field full notice" id="nature-block" hidden><strong>Apport en nature / locaux</strong><div class="fields">${nature}</div></div><div class="field full notice" id="skills-block" hidden><strong>Compétences / action opérationnelle</strong><div class="fields">${skill}</div></div>${shared}</div>`;
-  }
-  function renderStep5(){
-    return `<h2>${steps[4].title}</h2><p class="step-help">${steps[4].help}</p><div class="fields">${inputField(f('visibility','Attentes en matière de visibilité / contreparties','checkboxes',{required:true,options:['Mention du nom / logo sur le site web et les réseaux sociaux','Logo sur les supports de communication de l’action soutenue','Communiqué de presse ou publication croisée','Prise de parole lors d’un événement','Bilan d’impact chiffré annuel','Session de sensibilisation au sein de notre structure','Aucune contrepartie souhaitée (soutien discret / anonyme)','Autre'],full:true}))}<div class="field full notice">En mécénat, les contreparties publicitaires ne doivent pas être disproportionnées au regard du don.</div><div class="field full" id="visibility-other" hidden></div><div class="field full" id="exclusivity-field" hidden></div>${inputField(f('discovery','Comment avez-vous connu Les Voix Claires 92 ?','select',{required:true,options:['Réseaux sociaux','Site web','Presse','Recommandation','Événement','Recherche Google','Contact direct','Autre']}))}<div class="field full" id="discovery-other" hidden></div><div class="field full"><h3>Pièces justificatives</h3><p class="hint" id="document-guidance">Les documents adaptés à votre profil sont indiqués ci-dessous. Joignez uniquement les éléments utiles.</p></div>${inputField(f('documents','Pièces justificatives','file',{full:true,hint:'Choisissez plusieurs fichiers. Aucun document ne sera conservé dans le brouillon local.'}))}</div>`;
-  }
-  const legalChecks=[
-    ['truth','Exactitude et habilitation','Je certifie sur l’honneur l’exactitude et la sincérité de toutes les informations fournies et déclare être légalement habilité(e) à soumettre cette demande au nom de la structure représentée.'],
-    ['privacy','Transmission et traitement des données (RGPD)','J’autorise l’envoi, l’enregistrement et le traitement de mes données personnelles et professionnelles par Les Voix Claires 92 pour l’étude, la vérification et le suivi de cette demande. Les données sont accessibles aux membres habilités et conservées au maximum 3 ans pour une demande non aboutie (ou pendant la durée légale de la convention). Je peux exercer mes droits à email-rgpd@lesvoixclaires92.fr.'],
-    ['publicChecks','Vérifications administratives publiques','J’autorise Les Voix Claires 92 à vérifier l’existence légale et la régularité administrative de notre structure sur les registres publics officiels (RNA, JOAFE, INSEE/SIRENE et annuaires d’agréments).'],
-    ['ethics','Charte éthique, valeurs et probité','Je déclare que la structure candidate partage les valeurs de dignité humaine, de lutte contre le harcèlement et les discriminations, de protection des mineurs et personnes vulnérables, et de neutralité politique et confessionnelle, et atteste qu’elle-même et ses dirigeants ne font l’objet d’aucune condamnation, sanction ou procédure incompatible avec son objet.'],
-    ['childSafety','Protection de l’enfance et déontologie','Pour toute action impliquant des mineurs ou des victimes, la structure s’engage à respecter la confidentialité, les protocoles légaux de signalement et les obligations d’honorabilité applicables aux intervenants.'],
-    ['noCommitment','Indépendance et absence d’engagement automatique','Je comprends que cette candidature est soumise à la décision souveraine du Bureau. Aucun partenariat n’est effectif sans convention écrite. Je m’engage à ne pas utiliser le nom, le logo ou l’image de Les Voix Claires 92 sans accord écrit préalable et à respecter son indépendance.']
-  ];
-  function renderStep6(){
-    const checks=legalChecks.map(([id,label,desc])=>inputField(f(id,desc,'checkboxes',{required:true,options:[`Je confirme : ${label}`],full:true}))).join('');
-    return `<h2>${steps[5].title}</h2><p class="step-help">${steps[5].help}</p><div id="summary" class="summary"></div><div class="fields" style="margin-top:22px"><div class="field full"><h3>Engagements obligatoires</h3><p class="hint">Chaque case est requise pour transmettre la demande.</p></div>${checks}${inputField(f('referenceConsent','Principe de mention de référence','checkboxes',{options:['En cas de validation, j’autorise par principe la mention du nom et du logo de notre structure (modalités encadrées par la convention).'],full:true}))}${inputField(f('newsConsent','Actualités de l’association','checkboxes',{options:['J’accepte de recevoir occasionnellement par email les actualités, bilans et invitations (désinscription possible).'],full:true}))}<div class="field full"><h3>Signature électronique déclarative</h3></div>${inputField(f('signatureName','Nom et prénom','text',{required:true}))}${inputField(f('signatureRole','Fonction','text',{required:true}))}${inputField(f('signedAt','Date et heure de signature','text',{required:true,full:true}))}</div>`;
-  }
-  function render(){
-    fields.clear;
-    content.innerHTML=[renderStep1,renderStep2,renderStep3,renderStep4,renderStep5,renderStep6][step]();
-    document.querySelector('#previous').hidden=step===0;
-    document.querySelector('#next').hidden=step===5;
-    document.querySelector('#submit').hidden=step!==5;
-    document.querySelector('#step-name').textContent=`Étape ${step+1} sur 6 · ${steps[step].title}`;
-    const pct=Math.round((step+1)/6*100);document.querySelector('#step-percent').textContent=`${pct} %`;document.querySelector('#progress').value=step+1;
-    restoreControls();
-    updateDynamic();
-    if(step===5)fillSummary();
-    content.focus({preventScroll:true});
-  }
-  function restoreControls(){
-    for(const [id,val] of Object.entries(data)){
-      const elements=form.querySelectorAll(`[name="${CSS.escape(id)}"]`);
-      elements.forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=Array.isArray(val)?val.includes(el.value):val===el.value||val===true;else if(el.type!=='file')el.value=val??'';});
-    }
-    const signed=document.querySelector('#signedAt');if(signed&&!signed.value)signed.value=new Date().toLocaleString('fr-FR');
-    document.querySelectorAll('input[type=file]').forEach(x=>updateFileNames(x));
-  }
-  function readAll(){
-    form.querySelectorAll('input:not([type=file]),select,textarea').forEach(el=>{
-      if(!el.name||el.name==='website')return;
-      if(el.type==='radio'){if(el.checked)data[el.name]=el.value;}
-      else if(el.type==='checkbox'){
-        const arr=checked(el.name);if(arr.length)data[el.name]=arr;else delete data[el.name];
-      } else if(el.value)data[el.name]=el.value;else delete data[el.name];
-    });
-    try{localStorage.setItem(STORE_KEY,JSON.stringify(data));document.querySelector('#save-status').textContent='Brouillon enregistré automatiquement sur cet appareil.';}catch(e){document.querySelector('#save-status').textContent='Sauvegarde locale indisponible dans ce navigateur.';}
-  }
-  function isSelected(id, expected){const vals=checked(id);return expected===undefined?vals.length>0:vals.includes(expected)||value(id)===expected||document.querySelector(`#${CSS.escape(id)}`)?.checked===expected;}
-  function showField(id,show){const wrap=document.querySelector(`[data-field="${CSS.escape(id)}"]`);if(wrap)wrap.hidden=!show;}
-  function updateDynamic(){
-    readAll(); const p=value('profile');
-    if(step===0){
-      const legal=document.querySelector('#profile-legal'); if(legal){legal.innerHTML=p?(p==='collectif'?'<div class="notice warning">Un collectif non déclaré ne possède pas la personnalité morale. Toute convention devra être signée par une personne physique majeure légalement responsable ou via une structure porteuse.</div>':'' )+(profileFields[p]||[]).map(inputField).join(''):'';}
-      const aff=document.querySelector('#affiliation-details');if(aff){const yes=value('affiliated')==='Oui';aff.hidden=!yes;aff.innerHTML=yes?['parentName','parentLink','parentId','localSigning'].map((id,i)=>inputField(i===0?f(id,'Nom de la structure mère / fédération / réseau / groupe','text',{required:true}):i===1?f(id,'Nature du lien juridique','select',{required:true,options:['Antenne locale sans personnalité juridique propre','Association affiliée juridiquement autonome','Filiale','Franchise','Membre d’un collectif ou réseau']}):i===2?f(id,'N° RNA ou SIRET de l’organisation mère','text'):f(id,'Autonomie juridique pour signer en votre nom propre','radio',{required:true,options:['Oui, nous signons localement','Non, validation du siège national obligatoire']}))).join(''):'';}
-    }
-    if(step===1){const hint=document.querySelector('#representative-hint');if(hint)hint.textContent=({association:'Président(e) ou représentant(e) habilité(e).',collectif:'Personne majeure responsable du collectif.',entreprise:'Dirigeant(e) / gérant(e).',ecole:'Chef(fe) d’établissement.',collectivite:'Représentant(e) habilité(e) de l’institution.'})[p]||'Personne habilitée à représenter la structure.';
-      const adult=document.querySelector('#adult-check');if(adult)adult.hidden=p!=='collectif';
-      const operational=document.querySelector('#operational-contact');if(operational){const yes=value('differentContact')==='Oui';operational.hidden=!yes;operational.innerHTML=yes?['opTitle','opLast','opFirst','opRole','opEmail','opPhone'].map((id,i)=>inputField(f(id,['Civilité','Nom','Prénom','Fonction / service','Email','Téléphone'][i],i===0?'select':i===4?'email':i===5?'tel':'text',{required:true,options:i===0?['Mme','M.','Mx']:undefined}))).join(''):'';}
-      const admin=document.querySelector('#admin-contact');if(admin){admin.hidden=p==='collectif';admin.innerHTML=p==='collectif'?'':['adminLast','adminFirst','adminEmail','adminPhone'].map((id,i)=>inputField(f(id,['Contact administratif / comptable · Nom','Contact administratif / comptable · Prénom','Contact administratif / comptable · Email','Contact administratif / comptable · Téléphone'][i],i===2?'email':i===3?'tel':'text')).replace('class="field "','class="field"')).join('');}
-      const dpo=document.querySelector('#dpo-contact');if(dpo){dpo.hidden=['collectif','independant'].includes(p);dpo.innerHTML=['collectif','independant'].includes(p)?'':inputField(f('dpoEmail','Contact DPO / Référent RGPD · Email','email'));}
-    }
-    if(step===2){const el=document.querySelector('[data-field="partnerships"] .choice-list');if(el){el.innerHTML=partnershipOptions.filter(x=>x[3](p)).map(([id,label,hint])=>`<label class="choice"><input type="checkbox" name="partnerships" value="${esc(id)}"><span><strong>${esc(label)}</strong>${hint?`<small class="hint">${esc(hint)}</small>`:''}</span></label>`).join('');restoreControls();}
-      const commune=document.querySelector('#communes-field');if(commune){const yes=checked('territory').includes('Commune(s) spécifique(s) du 92');commune.hidden=!yes;commune.innerHTML=yes?inputField(f('communes','Précisez la ou les communes du 92','text',{required:true})):'';}
-    }
-    if(step===3){const ps=checked('partnerships');const financial=ps.some(x=>['finance','sponsor','subvention','collecte'].includes(x));const natural=ps.includes('nature');const skill=ps.some(x=>['competence','operationnel','mutualisation'].includes(x));document.querySelector('#financial-block').hidden=!financial;document.querySelector('#nature-block').hidden=!natural;document.querySelector('#skills-block').hidden=!skill;document.querySelector('#minor-alert').hidden=value('minors')!=='Oui';}
-    if(step===4){const pLabels={association:'Récépissé de déclaration en préfecture / publication JOAFE (statuts à jour facultatifs)',fondation:'Référence de fondation / publication (statuts utiles)',entreprise:'Extrait Kbis récent ou avis de situation SIRENE',independant:'Avis de situation SIRENE',collectif:'Présentation ou charte du collectif (facultatif)',ecole:'Projet pédagogique ou courrier de mandat / délibération',collectivite:'Courrier de mandat ou délibération'};document.querySelector('#document-guidance').textContent=`Selon votre profil : ${pLabels[p]||'document présentant votre structure'}. Pour tous : attestation d’assurance responsabilité civile recommandée, notamment pour le prêt de locaux ou une intervention terrain. Logo HD (.svg, .png, .pdf) et plaquette facultatifs.`;
-      document.querySelector('#visibility-other').hidden=!checked('visibility').includes('Autre');if(!document.querySelector('#visibility-other').hidden)document.querySelector('#visibility-other').innerHTML=inputField(f('visibilityOther','Précisez la contrepartie souhaitée','text',{required:true}));
-      document.querySelector('#exclusivity-field').hidden=!['entreprise','media','fondation'].includes(p);if(!document.querySelector('#exclusivity-field').hidden)document.querySelector('#exclusivity-field').innerHTML=inputField(f('exclusivity','Demandez-vous une exclusivité sectorielle ?','radio',{required:true,options:['Non','Oui']}))+(value('exclusivity')==='Oui'?inputField(f('exclusivityDetails','Précisez le secteur et la durée','text',{required:true})): '');
-      document.querySelector('#discovery-other').hidden=value('discovery')!=='Autre';if(!document.querySelector('#discovery-other').hidden)document.querySelector('#discovery-other').innerHTML=inputField(f('discoveryOther','Précisez comment vous nous avez connus','text',{required:true}));
-    }
-    if(step===5){const now=document.querySelector('#signedAt');if(now&&!now.value)now.value=new Date().toLocaleString('fr-FR');}
-    updateVisibility();
-  }
-  function updateVisibility(){
-    document.querySelectorAll('[data-field]').forEach(w=>{const x=fields[w.dataset.field];if(!x||!x.showWhen)return;const {field,value:expected}=x.showWhen;let current=value(field);const match=Array.isArray(expected)?expected.some(v=>checked(field).includes(v)):checked(field).includes(expected)||current===expected||document.querySelector(`#${CSS.escape(field)}`)?.checked===expected;w.hidden=!match;});
-    if(document.querySelector('#minor-alert'))document.querySelector('#minor-alert').hidden=value('minors')!=='Oui';
-    document.querySelectorAll('[data-field]').forEach(w=>{if(w.hidden){w.querySelectorAll('input,select,textarea').forEach(el=>{el.disabled=true;});}else w.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=false);});
-  }
-  function validate(){
-    readAll();let ok=true;content.querySelectorAll('.error').forEach(e=>e.textContent='');content.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid'));
-    content.querySelectorAll('[data-field]').forEach(w=>{if(w.hidden)return;const id=w.dataset.field,x=fields[id];if(!x)return;let msg='';const vals=checked(id);const el=w.querySelector(`[name="${CSS.escape(id)}"]`);const val=el?.value?.trim()||'';
-      if(x.required){if(x.type==='checkboxes'&&!vals.length)msg='Veuillez sélectionner au moins une réponse.';else if(x.type==='radio'&&!val)msg='Veuillez choisir une réponse.';else if(!['checkboxes','radio','file'].includes(x.type)&&!val)msg='Ce champ est obligatoire.';}
-      if(!msg&&val&&x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))msg='Veuillez saisir une adresse email valide.';
-      if(!msg&&val&&x.type==='url'){try{const u=new URL(val);if(!['http:','https:'].includes(u.protocol))throw 0;}catch{msg='Veuillez saisir une URL valide commençant par https://.';}}
-      if(!msg&&val&&x.type==='tel'&&!/^\+?[0-9 .()\-/]{8,20}$/.test(val))msg='Veuillez saisir un numéro de téléphone valide (France ou international).';
-      if(!msg&&val&&x.pattern){const normalized=id==='siret'?val.replace(/\s/g,''):val;if(!(new RegExp(x.pattern)).test(normalized))msg=id==='uai'?'Le code UAI/RNE doit comporter 7 chiffres suivis d’une lettre majuscule.':id==='siret'?'Le SIRET doit contenir exactement 14 chiffres.':'Le format attendu est W suivi de 9 chiffres.';}
-      if(!msg&&id==='proposal'&&val.length<50)msg='Votre description doit contenir au moins 50 caractères.';
-      if(!msg&&id==='createdYear'&&(!/^\d{4}$/.test(val)||Number(val)>new Date().getFullYear()||Number(val)<1800))msg='Saisissez une année valide sur 4 chiffres.';
-      if(!msg&&x.type==='file'){const fs=el?.files||[];for(const file of fs){if(file.size>5*1024*1024){msg=`${file.name} dépasse la limite de 5 Mo.`;break;}if(!/\.(pdf|png|jpe?g|svg)$/i.test(file.name)){msg=`Format non autorisé : ${file.name}.`;break;}}}
-      if(msg){ok=false;w.classList.add('invalid');const err=w.querySelector('.error');if(err)err.textContent=msg;}
-    });
-    if(!ok){const first=content.querySelector('.invalid');first?.scrollIntoView({behavior:'smooth',block:'center'});first?.querySelector('input,select,textarea')?.focus();}
-    return ok;
-  }
-  function fillSummary(){
-    const sections=[['Structure',['profile','orgName','orgUse','createdYear','activity','rna','tribunalRegistry','siret','members','volunteers','legalForm','employeesRange','uai','audience','affiliated','parentName']],['Coordonnées et gouvernance',['address','localAddress','websiteUrl','repLast','repFirst','repRole','repEmail','repPhone','differentContact','opLast','opFirst','opRole','opEmail','opPhone']],['Partenariat',['partnerships','topics','territory','communes']],['Proposition',['amount','frequency','fundUse','fundProject','inKind','inKindDescription','inKindValue','skills','volume','minors','proposal','startDate','duration']],['Pièces et visibilité',['visibility','exclusivity','discovery']]];
-    document.querySelector('#summary').innerHTML=sections.map(([title,ids])=>{const lines=ids.map(id=>{const el=form.elements.namedItem(id);let v=el instanceof RadioNodeList?el.value:el?.value;if(el?.type==='checkbox')v=checked(id).join(', ');if(Array.isArray(data[id]))v=data[id].join(', ');if(id==='partnerships')v=checked(id).map(k=>partnershipOptions.find(x=>x[0]===k)?.[1]||k).join(', ');if(id==='topics'||id==='territory'||id==='visibility'||id==='inKind'||id==='skills')v=checked(id).join(', ');return v?`<p><strong>${esc(fields[id]?.label||id)} :</strong> ${esc(v)}</p>`:''}).filter(Boolean).join('');return lines?`<section><h3>${esc(title)}</h3>${lines}</section>`:''}).join('')||'<p class="muted">Aucune réponse récapitulative.</p>';
-  }
-  function updateFileNames(input){const spot=document.querySelector(`#files-${CSS.escape(input.id)}`);if(spot)spot.textContent=input.files.length?Array.from(input.files).map(x=>`${x.name} (${(x.size/1024/1024).toFixed(2)} Mo)`).join(' · '):'';}
-  document.addEventListener('change',e=>{if(e.target.matches('input[type=file]'))updateFileNames(e.target);updateDynamic();});
-  document.addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))updateDynamic();});
-  document.querySelector('#next').addEventListener('click',()=>{if(!validate())return;readAll();step=Math.min(5,step+1);render();window.scrollTo({top:0,behavior:'smooth'});});
-  document.querySelector('#previous').addEventListener('click',()=>{readAll();step=Math.max(0,step-1);render();window.scrollTo({top:0,behavior:'smooth'});});
-  document.querySelector('#reset').addEventListener('click',()=>{if(!confirm('Effacer le brouillon enregistré sur cet appareil ?'))return;localStorage.removeItem(STORE_KEY);data={};step=0;form.reset();render();});
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();if(!validate())return;
-    if(document.querySelector('#website').value)return;
-    readAll();const submit=document.querySelector('#submit');submit.disabled=true;submit.textContent='Envoi en cours…';
-    const caseNo=`LVC92-PART-${new Date().getFullYear()}-${String(Math.floor(1000+Math.random()*9000))}`;
-    // Envoi uniquement des champs actifs/pertinents (contrôle strict avant sérialisation).
-    const payload={caseNumber:caseNo,submittedAt:new Date().toISOString(),profile:value('profile'),answers:{}};
-    const activeIds=new Set();content.querySelectorAll('[data-field]').forEach(w=>{if(!w.hidden&&!w.querySelector('[disabled]'))activeIds.add(w.dataset.field);});
-    // Les étapes précédentes ne sont pas présentes dans le DOM : ne retenir que les clés connues et applicables au profil.
-    const permitted=new Set(['profile','orgName','orgUse','createdYear','activity','affiliated','address','localAddress','websiteUrl','repTitle','repLast','repFirst','repRole','repEmail','repPhone','differentContact','partnerships','topics','territory','communes','proposal','startDate','duration','calendarConstraints','visibility','discovery','signatureName','signatureRole','signedAt','truth','privacy','publicChecks','ethics','childSafety','referenceConsent','newsConsent',...Object.keys(fields),...(profileFields[value('profile')]||[]).map(x=>x.id)]);
-    // Values captured in data are accepted only if represented by the selected profile or common fields.
-    const commonIds=new Set(['orgName','orgUse','createdYear','activity','profile','affiliated','parentName','parentLink','parentId','localSigning','address','localAddress','websiteUrl','repTitle','repLast','repFirst','repRole','repEmail','repPhone','differentContact','opTitle','opLast','opFirst','opRole','opEmail','opPhone','adminLast','adminFirst','adminEmail','adminPhone','dpoEmail','partnerships','topics','territory','communes','amount','frequency','fundUse','fundProject','receipt','inKind','inKindOther','inKindDescription','inKindValue','venueAddress','venueCapacity','venuePmr','venueErp','skills','skillsOther','volume','minors','proposal','startDate','duration','calendarConstraints','visibility','visibilityOther','exclusivity','exclusivityDetails','discovery','discoveryOther','truth','privacy','publicChecks','ethics','childSafety','referenceConsent','newsConsent','signatureName','signatureRole','signedAt','localLaw','adult','joDate','assocSiret','hasEmployees','taxStatus','approvals','approvalsOther','hosted','hostName','hostId','registrationPlan','legalForm','ape','vat','employeesRange','rse','professionalId','profession','legalStatus','foundationType','foundationId','permanentCount','hostFoundation','schoolLevel','schoolStatus','uai','learners','teachingStaff','phare','entityType','department','territory','unionType','unionId','representedCount','mediaType','mediaLegal','mediaId','audience','otherType','rna','tribunalRegistry','members','volunteers','employeesCount','siret']);
-    const profileIds=new Set((profileFields[payload.profile]||[]).map(x=>x.id));
-    Object.entries(data).forEach(([k,v])=>{if(commonIds.has(k)||profileIds.has(k))payload.answers[k]=v;});
-    // Never include file data in JSON: files travel as multipart attachments to the secure server proxy.
-    const files=document.querySelector('#documents')?.files||[];const body=new FormData();body.append('submission',JSON.stringify(payload));Array.from(files).forEach(file=>body.append('files',file,file.name));
-    if(!SUBMISSION_ENDPOINT){submit.disabled=false;submit.textContent='Envoyer ma demande de partenariat';alert('Le formulaire est prêt, mais le relais de transmission sécurisé n’est pas encore configuré. Pour protéger le webhook Discord, le navigateur ne peut pas contenir sa clé secrète. Configurez un endpoint serveur HTTPS puis renseignez SUBMISSION_ENDPOINT dans le fichier. Votre brouillon reste enregistré.');return;}
-    try{const response=await fetch(SUBMISSION_ENDPOINT,{method:'POST',body});if(!response.ok)throw new Error(`HTTP ${response.status}`);
-      localStorage.removeItem(STORE_KEY);document.querySelector('#wizard').hidden=true;const conf=document.querySelector('#confirmation');conf.hidden=false;conf.innerHTML=`<div style="font-size:2rem" aria-hidden="true">✓</div><h2>Demande transmise</h2><p>Merci pour votre proposition. Notre équipe l’étudiera et reviendra vers vous.</p><div class="case-number">${esc(caseNo)}</div><p class="hint">Conservez ce numéro de dossier pour vos échanges.</p>`;window.scrollTo({top:0,behavior:'smooth'});
-    }catch(err){console.error('Échec envoi portail partenariat',err);alert('La demande n’a pas pu être transmise en raison d’une erreur réseau. Vérifiez votre connexion puis réessayez. Votre brouillon est conservé.');submit.disabled=false;submit.textContent='Envoyer ma demande de partenariat';}
-  });
-  try{const saved=localStorage.getItem(STORE_KEY);if(saved)data=JSON.parse(saved)||{};}catch{data={};}
-  render();
-})();
-</script>
+
+  <footer>
+    <div class="footer-links"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="cgu.html">CGU</a></div>
+    <p>© 2026 Les Voix Claires 92 – Association contre le harcèlement</p>
+  </footer>
+  <script src="script.js"></script>
+  <script src="partnership-portal.js"></script>
 </body>
 </html>
