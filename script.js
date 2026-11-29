@@ -28,19 +28,6 @@ document.addEventListener("DOMContentLoaded", function() {
         overlay.addEventListener('click', closeMenu);
         navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     }
-
-    // Accès direct au seul formulaire actuellement disponible.
-    if (navLinks && !navLinks.querySelector('a[href="portail-partenariats.html"]')) {
-        const partnerLink = document.createElement('a');
-        partnerLink.href = 'portail-partenariats.html';
-        partnerLink.textContent = 'Devenir partenaire';
-        if (location.pathname.endsWith('/portail-partenariats.html')) {
-            partnerLink.classList.add('active');
-            partnerLink.setAttribute('aria-current', 'page');
-        }
-        const themeSwitch = navLinks.querySelector('.theme-switch');
-        navLinks.insertBefore(partnerLink, themeSwitch || null);
-    }
 });
 
 function toggleTheme() {
