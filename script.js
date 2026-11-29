@@ -1,59 +1,58 @@
 // Initialisation au chargement
 document.addEventListener("DOMContentLoaded", function() {
-    // Thème
-    const isLightMode = localStorage.getItem('theme') === 'light';
-    if (isLightMode) {
-        document.body.classList.add("light");
-        const themeIcon = document.getElementById("themeIcon");
-        if (themeIcon) themeIcon.textContent = "☀️";
+    // Thème partagé par toutes les pages du site
+    let isLightMode = false;
+    try { isLightMode = localStorage.getItem('theme') === 'light'; } catch (error) { /* stockage désactivé */ }
+    if (isLightMode) document.body.classList.add("light");
+    const themeIcon = document.getElementById("themeIcon");
+    if (themeIcon) themeIcon.textContent = document.body.classList.contains('light') ? "☀️" : "🌙";
+
+    // Ajoute un accès au hub dans la navigation commune, sans éditer chaque page séparément.
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks && !navLinks.querySelector('a[href="formulaires.html"]')) {
+        const formsLink = document.createElement('a');
+        formsLink.href = 'formulaires.html';
+        formsLink.textContent = 'Formulaires';
+        if (location.pathname.endsWith('/formulaires.html') || location.pathname === 'formulaires.html') {
+            formsLink.classList.add('active');
+            formsLink.setAttribute('aria-current', 'page');
+        }
+        const themeSwitch = navLinks.querySelector('.theme-switch');
+        navLinks.insertBefore(formsLink, themeSwitch || null);
     }
-    
+
     // Menu mobile
     const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
     const overlay = document.querySelector('.menu-overlay');
-    
     if (menuToggle && navLinks && overlay) {
         menuToggle.addEventListener('click', function() {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            overlay.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+            const open = !navLinks.classList.contains('active');
+            menuToggle.classList.toggle('active', open);
+            navLinks.classList.toggle('active', open);
+            overlay.classList.toggle('active', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
         });
-        
-        overlay.addEventListener('click', function() {
+        const closeMenu = function() {
             menuToggle.classList.remove('active');
             navLinks.classList.remove('active');
             overlay.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
-        });
-        
-        const links = navLinks.querySelectorAll('a');
-        links.forEach(link => {
-            link.addEventListener('click', function() {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-                overlay.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-        });
+        };
+        overlay.addEventListener('click', closeMenu);
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     }
 });
 
 // Bascule du thème
 function toggleTheme() {
     const body = document.body;
-    const themeIcon = document.getElementById("themeIcon");
-    
     body.classList.toggle("light");
-    
-    if (body.classList.contains("light")) {
-        localStorage.setItem('theme', 'light');
-        if (themeIcon) themeIcon.textContent = "☀️";
-    } else {
-        localStorage.setItem('theme', 'dark');
-        if (themeIcon) themeIcon.textContent = "🌙";
-    }
+    const theme = body.classList.contains("light") ? 'light' : 'dark';
+    try { localStorage.setItem('theme', theme); } catch (error) { /* stockage désactivé */ }
+    const themeIcon = document.getElementById("themeIcon");
+    if (themeIcon) themeIcon.textContent = theme === 'light' ? "☀️" : "🌙";
 }
 
 // Email

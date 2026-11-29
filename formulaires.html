@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Retrouvez les formulaires de contact, de bénévolat et de partenariat des Voix Claires 92.">
+  <title>Formulaires – Les Voix Claires 92</title>
+  <link rel="icon" href="Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .forms-page { max-width:1100px; margin:0 auto; padding:120px 22px 72px; }
+    .forms-hero { position:relative; overflow:hidden; padding:clamp(28px,6vw,64px); border:1px solid var(--border); border-radius:20px; background:radial-gradient(ellipse at 85% 20%,rgba(128,128,128,.14),transparent 45%),var(--card); animation:rise-in .65s ease both; }
+    .forms-kicker { display:inline-flex; align-items:center; gap:9px; color:var(--gray); font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+    .forms-kicker::before { content:""; width:24px; height:1px; background:currentColor; }
+    .forms-hero h1 { margin:16px 0 14px; max-width:760px; font-size:clamp(2rem,5vw,3.8rem); line-height:1.08; letter-spacing:-.045em; }
+    .forms-hero p { color:var(--gray); max-width:660px; font-size:1.04rem; line-height:1.75; }
+    .forms-tip { margin-top:22px; display:inline-flex; gap:10px; align-items:flex-start; color:var(--gray); font-size:.88rem; line-height:1.5; }
+    .forms-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:18px; margin-top:26px; }
+    .form-tile { grid-column:span 6; min-height:235px; display:flex; flex-direction:column; padding:25px; border:1px solid var(--border); border-radius:16px; background:var(--card); color:var(--text); text-decoration:none; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; animation:rise-in .65s ease both; }
+    .form-tile:nth-child(2){animation-delay:.08s}.form-tile:nth-child(3){animation-delay:.16s}.form-tile:nth-child(4){animation-delay:.24s}
+    .form-tile:hover,.form-tile:focus-visible { transform:translateY(-5px); border-color:var(--text); box-shadow:0 16px 38px rgba(0,0,0,.14); outline:none; }
+    .tile-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .tile-icon { width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:13px;font-size:1.25rem;background:var(--bg); }
+    .tile-tag { color:var(--gray);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase; }
+    .form-tile h2 { font-size:1.35rem;margin:21px 0 9px; }
+    .form-tile p { color:var(--gray);line-height:1.6;font-size:.95rem; }
+    .tile-link { display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-weight:600;font-size:.9rem; }
+    .tile-link span { transition:transform .2s ease; }.form-tile:hover .tile-link span { transform:translateX(5px); }
+    .forms-help { display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:24px;padding:22px 24px;border:1px solid var(--border);border-radius:14px; }
+    .forms-help p { color:var(--gray);line-height:1.6; }.forms-help a { color:var(--text);font-weight:600;text-underline-offset:4px;white-space:nowrap; }
+    .theme-switch[role=button] { cursor:pointer; }
+    @keyframes rise-in { from { opacity:0;transform:translateY(14px) } to { opacity:1;transform:translateY(0) } }
+    @media(max-width:680px) { .forms-page{padding:105px 16px 50px}.form-tile{grid-column:1/-1;min-height:210px}.forms-help{align-items:flex-start;flex-direction:column}.forms-help a{white-space:normal} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <nav>
+    <img src="Logo.png" alt="Les Voix Claires 92">
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span class="hamburger"></span></button>
+    <div class="nav-links">
+      <a href="index.html">Accueil</a><a href="urgence.html">Urgences</a><a href="equipe.html">Notre équipe</a><a href="recrutement.html">Recrutement</a><a href="temoignages.html">Témoignages</a><a href="questionnaire.html">QCM Harcèlement</a><a href="tchat.html">TCHAT</a><a href="partenaires.html">Nos Partenaires</a><a href="contact_2.html">Contact</a>
+      <button class="theme-switch" type="button" onclick="toggleTheme()" aria-label="Changer le thème clair ou sombre"><span id="themeIcon">🌙</span></button>
+    </div>
+  </nav>
+  <div class="menu-overlay"></div>
+  <main class="forms-page">
+    <section class="forms-hero" aria-labelledby="page-title">
+      <span class="forms-kicker">Les Voix Claires 92</span>
+      <h1 id="page-title">Comment pouvons-nous vous aider&nbsp;?</h1>
+      <p>Retrouvez ici les démarches et formulaires de l’association. Choisissez le parcours qui correspond à votre demande ; chaque page vous guidera simplement.</p>
+      <span class="forms-tip"><span aria-hidden="true">✦</span><span>Vos informations sont utilisées uniquement pour traiter votre démarche. Consultez notre <a href="confidentialite.html">politique de confidentialité</a> pour en savoir plus.</span></span>
+    </section>
+    <section class="forms-grid" aria-label="Choisir un formulaire">
+      <a class="form-tile" href="portail-partenariats.html">
+        <div class="tile-top"><span class="tile-icon" aria-hidden="true">🤝</span><span class="tile-tag">Organisations & professionnels</span></div>
+        <h2>Demande de partenariat</h2><p>Proposez un mécénat, une action éducative, un soutien matériel ou une collaboration avec notre association.</p><span class="tile-link">Accéder au formulaire <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="form-tile" href="recrutement.html">
+        <div class="tile-top"><span class="tile-icon" aria-hidden="true">💛</span><span class="tile-tag">Engagement bénévole</span></div>
+        <h2>Rejoindre l’équipe</h2><p>Présentez votre motivation et le rôle bénévole qui vous intéresse. Nous reviendrons vers vous après étude de votre candidature.</p><span class="tile-link">Proposer ma candidature <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="form-tile" href="contact_2.html">
+        <div class="tile-top"><span class="tile-icon" aria-hidden="true">✉️</span><span class="tile-tag">Question ou demande</span></div>
+        <h2>Nous contacter</h2><p>Une question, une demande d’information ou une proposition d’intervention ? Écrivez-nous, nous vous répondrons dès que possible.</p><span class="tile-link">Envoyer un message <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="form-tile" href="questionnaire.html">
+        <div class="tile-top"><span class="tile-icon" aria-hidden="true">🧭</span><span class="tile-tag">Auto-évaluation</span></div>
+        <h2>Questionnaire harcèlement</h2><p>Un questionnaire court pour aider à faire le point sur une situation. Il ne remplace ni un diagnostic ni un accompagnement professionnel.</p><span class="tile-link">Commencer le questionnaire <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+    <aside class="forms-help"><p>Vous ne savez pas quelle démarche choisir ? Notre équipe peut vous orienter. En cas de danger immédiat, appelez les services d’urgence.</p><a href="mailto:contact@les-voix-claires-92.fr">Contacter l’association →</a></aside>
+  </main>
+  <footer>
+    <div class="footer-links"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="cgu.html">CGU</a></div>
+    <p>© 2026 Les Voix Claires 92 – Association contre le harcèlement</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
